@@ -145,14 +145,27 @@
 
     /* Product screenshots */
     .product-showcase{margin-top:48px}
-    .product-img-wrapper{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 12px 48px rgba(0,0,0,.12);border:1px solid rgba(0,0,0,.08);background:#f5f5f5}
-    .product-img-wrapper img{width:100%;display:block}
-    .product-tabs{display:flex;justify-content:center;gap:12px;margin-bottom:24px}
+    .product-tabs{display:flex;justify-content:center;gap:12px;margin-bottom:24px;flex-wrap:wrap}
     .product-tab{padding:10px 24px;border-radius:100px;border:2px solid rgba(0,0,0,.1);background:var(--bg);font-weight:600;font-size:.95rem;cursor:pointer;transition:all .2s;color:var(--fg)}
     .product-tab.active{border-color:var(--main-bg);background:var(--main-bg);color:#fff}
     .product-tab:hover:not(.active){border-color:rgba(0,0,0,.2)}
     .product-slide{display:none}
-    .product-slide.active{display:block}
+    .product-slide.active{display:block;animation:fadeSlide .4s ease}
+    @keyframes fadeSlide{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+    /* Browser chrome frame for product shots */
+    .browser-frame{border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(15,45,35,.16);border:1px solid rgba(0,0,0,.1);max-width:1000px;margin:0 auto}
+    .browser-bar{display:flex;align-items:center;gap:14px;padding:11px 16px;background:#eef2f1;border-bottom:1px solid rgba(0,0,0,.07)}
+    .browser-dots{display:flex;gap:7px;flex-shrink:0}
+    .browser-dots i{width:11px;height:11px;border-radius:50%;display:block}
+    .browser-dots i:nth-child(1){background:#ff5f57}
+    .browser-dots i:nth-child(2){background:#febc2e}
+    .browser-dots i:nth-child(3){background:#28c840}
+    .browser-url{flex:1;background:#fff;border-radius:7px;padding:6px 14px;font-size:.78rem;color:rgba(15,45,35,.55);text-align:center;border:1px solid rgba(0,0,0,.05);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .browser-body{background:#fff}
+    .browser-body img{width:100%;display:block}
+    .product-caption{text-align:center;margin-top:18px;font-size:.95rem;opacity:.6}
+    @media(max-width:600px){.browser-url{font-size:.68rem;padding:5px 8px}.browser-bar{gap:8px;padding:9px 12px}}
 
     /* Stats banner */
     .stats-banner{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;padding:20px 0}
@@ -331,17 +344,47 @@
     <div class="product-showcase reveal" style="transition-delay:0.5s">
       <div class="product-tabs">
         <button class="product-tab active" data-tab="dashboard">Dashboard</button>
-        <button class="product-tab" data-tab="study">Study Mode</button>
+        <button class="product-tab" data-tab="domains">Study by Domain</button>
+        <button class="product-tab" data-tab="analytics">Progress Analytics</button>
       </div>
+
       <div class="product-slide active" id="slide-dashboard">
-        <div class="product-img-wrapper">
-          <img src="dashboard.png" alt="CCDS QBank Dashboard — track your progress across all exam domains" loading="lazy">
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dots"><i></i><i></i><i></i></div>
+            <div class="browser-url">ccds-clinical-documentation-specialist.base44.app</div>
+          </div>
+          <div class="browser-body">
+            <img src="dashboard.jpg" alt="CCDS QBank dashboard — Study Mode, Practice Exam, and Your Progress, with live stats for questions answered, accuracy, and average score" loading="lazy">
+          </div>
         </div>
+        <p class="product-caption">Your home base — jump into Study Mode, a timed exam, or your progress at a glance.</p>
       </div>
-      <div class="product-slide" id="slide-study">
-        <div class="product-img-wrapper">
-          <img src="study.png" alt="CCDS QBank Study Mode — choose domains, difficulty, and study style" loading="lazy">
+
+      <div class="product-slide" id="slide-domains">
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dots"><i></i><i></i><i></i></div>
+            <div class="browser-url">ccds-clinical-documentation-specialist.base44.app</div>
+          </div>
+          <div class="browser-body">
+            <img src="domains.jpg" alt="Study by Domain view showing progress and accuracy for each CCDS exam domain, from clinical coding to compliance and leadership" loading="lazy">
+          </div>
         </div>
+        <p class="product-caption">Drill any domain — coding, clinical conditions, CDI processes, compliance, and leadership.</p>
+      </div>
+
+      <div class="product-slide" id="slide-analytics">
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dots"><i></i><i></i><i></i></div>
+            <div class="browser-url">ccds-clinical-documentation-specialist.base44.app</div>
+          </div>
+          <div class="browser-body">
+            <img src="analytics.jpg" alt="Performance analytics view tracking exam readiness against the passing score, with focus areas flagged for improvement" loading="lazy">
+          </div>
+        </div>
+        <p class="product-caption">Track readiness against the passing score and see exactly which areas to shore up.</p>
       </div>
     </div>
   </div>
