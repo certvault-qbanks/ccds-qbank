@@ -143,30 +143,6 @@
     .guarantee__cta{text-align:center;margin-top:28px;position:relative;z-index:1}
     @media(max-width:600px){.guarantee-card{padding:40px 24px}.guarantee__title{font-size:1.5rem}}
 
-    /* Product screenshots */
-    .product-showcase{margin-top:48px}
-    .product-tabs{display:flex;justify-content:center;gap:12px;margin-bottom:24px;flex-wrap:wrap}
-    .product-tab{padding:10px 24px;border-radius:100px;border:2px solid rgba(0,0,0,.1);background:var(--bg);font-weight:600;font-size:.95rem;cursor:pointer;transition:all .2s;color:var(--fg)}
-    .product-tab.active{border-color:var(--main-bg);background:var(--main-bg);color:#fff}
-    .product-tab:hover:not(.active){border-color:rgba(0,0,0,.2)}
-    .product-slide{display:none}
-    .product-slide.active{display:block;animation:fadeSlide .4s ease}
-    @keyframes fadeSlide{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-
-    /* Browser chrome frame for product shots */
-    .browser-frame{border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(15,45,35,.16);border:1px solid rgba(0,0,0,.1);max-width:1000px;margin:0 auto}
-    .browser-bar{display:flex;align-items:center;gap:14px;padding:11px 16px;background:#eef2f1;border-bottom:1px solid rgba(0,0,0,.07)}
-    .browser-dots{display:flex;gap:7px;flex-shrink:0}
-    .browser-dots i{width:11px;height:11px;border-radius:50%;display:block}
-    .browser-dots i:nth-child(1){background:#ff5f57}
-    .browser-dots i:nth-child(2){background:#febc2e}
-    .browser-dots i:nth-child(3){background:#28c840}
-    .browser-url{flex:1;background:#fff;border-radius:7px;padding:6px 14px;font-size:.78rem;color:rgba(15,45,35,.55);text-align:center;border:1px solid rgba(0,0,0,.05);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .browser-body{background:#fff}
-    .browser-body img{width:100%;display:block}
-    .product-caption{text-align:center;margin-top:18px;font-size:.95rem;opacity:.6}
-    @media(max-width:600px){.browser-url{font-size:.68rem;padding:5px 8px}.browser-bar{gap:8px;padding:9px 12px}}
-
     /* Stats banner */
     .stats-banner{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;padding:20px 0}
     .stat-item{text-align:center}
@@ -340,53 +316,137 @@
       </div>
     </div>
 
-    <!-- Product Screenshots -->
-    <div class="product-showcase reveal" style="transition-delay:0.5s">
-      <div class="product-tabs">
-        <button class="product-tab active" data-tab="dashboard">Dashboard</button>
-        <button class="product-tab" data-tab="domains">Study by Domain</button>
-        <button class="product-tab" data-tab="analytics">Progress Analytics</button>
-      </div>
+    <!-- Product tour: animated (screens change every 3s; edit DUR in its script) -->
+    <style>
+    .qs{--qs-accent:var(--main-bg);--qs-ink:var(--fg);--qs-muted:#5f6b66;--qs-line:#dfe6e3;--qs-dur:5s;max-width:880px;margin:48px auto 0;padding:0 16px 40px;position:relative}
+    .qs *{box-sizing:border-box}
+    .qs-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:28px}
+    .qs-tab{position:relative;overflow:hidden;font:inherit;font-size:15px;font-weight:600;color:var(--qs-ink);background:#fff;border:1px solid var(--qs-line);border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer;box-shadow:0 1px 3px rgba(20,35,29,.06);transition:background .3s,color .3s,border-color .3s,transform .2s}
+    .qs-tab:hover{transform:translateY(-1px);border-color:#b9c7c1}
+    .qs-tab:focus-visible{outline:3px solid #8fc5b0;outline-offset:2px}
+    .qs-tab[aria-selected=true]{background:var(--qs-accent);border-color:var(--qs-accent);color:#fff}
+    .qs-tab span{position:relative;z-index:1}
+    .qs-tab i{position:absolute;left:0;bottom:0;height:3px;width:0;background:#7fd1b0}
+    .qs-stage{position:relative;perspective:1600px}
+    .qs-browser{background:#fff;border:1px solid var(--qs-line);border-radius:14px;overflow:hidden;box-shadow:0 24px 60px -18px rgba(20,35,29,.28),0 4px 14px rgba(20,35,29,.06);animation:qs-rise .9s cubic-bezier(.2,.8,.2,1) both;animation-play-state:paused}
+    .qs.is-seen .qs-browser,.qs.is-seen .qs-phone{animation-play-state:running}
+    .qs-chrome{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#f4f6f5;border-bottom:1px solid var(--qs-line)}
+    .qs-chrome b{width:11px;height:11px;border-radius:50%;flex:none}
+    .qs-url{flex:1;margin-left:10px;text-align:center;font-size:12px;color:#8a948f;background:#fff;border-radius:7px;padding:6px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .qs-screen{position:relative;aspect-ratio:16/9;overflow:hidden;background:#f3f6fb}
+    .qs-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;transform:translateX(4%) scale(1.03);filter:blur(4px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1),filter .8s ease;pointer-events:none}
+    .qs-slide.is-on{opacity:1;transform:none;filter:none}
+    .qs-slide.is-off{opacity:0;transform:translateX(-4%) scale(.98);filter:blur(4px)}
+    .qs-shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%)}
+    .qs-shine.go{animation:qs-shine 1.1s ease}
+    .qs-phone{position:absolute;right:-34px;bottom:-34px;width:21%;min-width:120px;aspect-ratio:390/844;background:#0f1a16;border-radius:26px;padding:7px;box-shadow:0 26px 50px -14px rgba(0,0,0,.45);animation:qs-rise 1s .25s cubic-bezier(.2,.8,.2,1) both,qs-float 6s 1.3s ease-in-out infinite;animation-play-state:paused}
+    .qs-phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:20px}
+    .qs-phone::before{content:"";position:absolute;top:12px;left:50%;width:30%;height:8px;margin-left:-15%;background:#0f1a16;border-radius:6px;z-index:1}
+    .qs-cap{min-height:3em;margin:58px auto 0;max-width:620px;text-align:center;color:var(--qs-muted);font-size:15.5px;transition:opacity .4s,transform .4s}
+    .qs-cap.fade{opacity:0;transform:translateY(6px)}
+    @keyframes qs-rise{from{opacity:0;transform:translateY(40px) rotateX(8deg)}to{opacity:1;transform:none}}
+    @keyframes qs-float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+    @keyframes qs-shine{to{transform:translateX(120%)}}
+    @media(max-width:760px){.qs-cap{margin-top:44px}.qs-phone{right:-6px;bottom:-26px;width:26%;min-width:0;border-radius:16px;padding:4px}.qs-phone img{border-radius:12px}.qs-phone::before{display:none}.qs-tab{font-size:14px;padding:8px 14px}.qs-url{font-size:11px}}
+    @media(prefers-reduced-motion:reduce){.qs *,.qs *::before{animation:none!important;transition:none!important}}
+    </style>
 
-      <div class="product-slide active" id="slide-dashboard">
-        <div class="browser-frame">
-          <div class="browser-bar">
-            <div class="browser-dots"><i></i><i></i><i></i></div>
-            <div class="browser-url">ccds-clinical-documentation-specialist.base44.app</div>
+    <div class="qs" id="product-tour" aria-roledescription="carousel" aria-label="CDI QBank product tour">
+      <div class="qs-tabs" role="tablist" aria-label="Choose a screen"></div>
+      <div class="qs-stage">
+        <div class="qs-browser">
+          <div class="qs-chrome" aria-hidden="true">
+            <b style="background:#ff5f57"></b><b style="background:#febc2e"></b><b style="background:#28c840"></b>
+            <div class="qs-url">ccds-clinical-documentation-specialist.base44.app</div>
           </div>
-          <div class="browser-body">
-            <img src="dashboard.jpg" alt="CCDS QBank dashboard — Study Mode, Practice Exam, and Your Progress, with live stats for questions answered, accuracy, and average score" loading="lazy">
-          </div>
+          <div class="qs-screen" role="tabpanel"><div class="qs-shine"></div></div>
         </div>
-        <p class="product-caption">Your home base — jump into Study Mode, a timed exam, or your progress at a glance.</p>
+        <div class="qs-phone"><img src="showcase/mobile.webp" alt="CDI QBank dashboard on a phone" loading="lazy" width="390" height="844"></div>
       </div>
-
-      <div class="product-slide" id="slide-domains">
-        <div class="browser-frame">
-          <div class="browser-bar">
-            <div class="browser-dots"><i></i><i></i><i></i></div>
-            <div class="browser-url">ccds-clinical-documentation-specialist.base44.app</div>
-          </div>
-          <div class="browser-body">
-            <img src="domains.jpg" alt="Study by Domain view showing progress and accuracy for each CCDS exam domain, from clinical coding to compliance and leadership" loading="lazy">
-          </div>
-        </div>
-        <p class="product-caption">Drill any domain — coding, clinical conditions, CDI processes, compliance, and leadership.</p>
-      </div>
-
-      <div class="product-slide" id="slide-analytics">
-        <div class="browser-frame">
-          <div class="browser-bar">
-            <div class="browser-dots"><i></i><i></i><i></i></div>
-            <div class="browser-url">ccds-clinical-documentation-specialist.base44.app</div>
-          </div>
-          <div class="browser-body">
-            <img src="analytics.jpg" alt="Performance analytics view tracking exam readiness against the passing score, with focus areas flagged for improvement" loading="lazy">
-          </div>
-        </div>
-        <p class="product-caption">Track readiness against the passing score and see exactly which areas to shore up.</p>
-      </div>
+      <p class="qs-cap" aria-live="polite"></p>
     </div>
+
+    <script>
+    {
+      const slides = [
+        { tab: 'Dashboard',     src: 'showcase/dashboard.webp',     alt: 'CDI QBank dashboard with Study Mode, Practice Exam, and progress stats', cap: 'Your home base: jump into Study Mode, a timed exam, or check your progress at a glance.' },
+        { tab: 'Study Mode',    src: 'showcase/study-mode.webp',    alt: 'Study Mode settings with Tutor, Timed Exam, and Timed Tutor options',  cap: 'Pick a domain, difficulty, and question count, then study in Tutor, Timed, or Timed Tutor mode.' },
+        { tab: 'Practice Exam', src: 'showcase/practice-exam.webp', alt: 'Full-length CCDS/CDIP practice exam simulation',                       cap: 'A full-length timed simulation that feels like test day, so nothing surprises you.' },
+        { tab: 'Progress',      src: 'showcase/progress.webp',      alt: 'Exam readiness analytics against the passing score',                    cap: 'Track your readiness against the passing score and see exactly which domains to focus on.' },
+        { tab: 'Test History',  src: 'showcase/test-history.webp',  alt: 'Test history listing past sessions and scores',                         cap: 'Every session is saved. Review your answers and watch your scores climb.' }
+      ];
+      const root = document.getElementById('product-tour');
+      const tabsEl = root.querySelector('.qs-tabs');
+      const screen = root.querySelector('.qs-screen');
+      const shine = root.querySelector('.qs-shine');
+      const cap = root.querySelector('.qs-cap');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const DUR = 3000;
+
+      tabsEl.innerHTML = slides.map((s, i) =>
+        `<button class="qs-tab" role="tab" id="qs-tab-${i}" aria-selected="false" tabindex="-1"><span>${s.tab}</span><i></i></button>`).join('');
+      slides.forEach((s, i) => {
+        const img = new Image();
+        img.className = 'qs-slide'; img.src = s.src; img.alt = s.alt;
+        img.width = 1280; img.height = 720; img.decoding = 'async';
+        if (i) img.loading = 'lazy';
+        screen.insertBefore(img, shine);
+      });
+      const tabs = [...tabsEl.children];
+      const imgs = [...screen.querySelectorAll('.qs-slide')];
+
+      let cur = -1, start = 0, held = 0, paused = false, visible = false, frame = 0;
+
+      function show(i, user) {
+        i = (i + slides.length) % slides.length;
+        if (i === cur) return;
+        imgs.forEach((im, j) => { im.classList.toggle('is-on', j === i); im.classList.toggle('is-off', j === cur); });
+        tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; t.lastChild.style.width = '0'; });
+        screen.setAttribute('aria-labelledby', 'qs-tab-' + i);
+        shine.classList.remove('go'); void shine.offsetWidth; shine.classList.add('go');
+        cap.classList.add('fade');
+        setTimeout(() => { cap.textContent = slides[i].cap; cap.classList.remove('fade'); }, cur < 0 ? 0 : 250);
+        cur = i; start = performance.now(); held = 0;
+        if (user) tabs[i].focus();
+      }
+
+      function tick(now) {
+        frame = requestAnimationFrame(tick);
+        if (paused || !visible || reduce) { if (!held) held = now; return; }
+        if (held) { start += now - held; held = 0; }
+        const p = Math.min((now - start) / DUR, 1);
+        tabs[cur].lastChild.style.width = (p * 100) + '%';
+        if (p >= 1) show(cur + 1);
+      }
+
+      tabs.forEach((t, i) => t.addEventListener('click', () => show(i, true)));
+      tabsEl.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1, true); }
+        if (e.key === 'ArrowLeft')  { e.preventDefault(); show(cur - 1, true); }
+      });
+      root.addEventListener('mouseenter', () => paused = true);
+      root.addEventListener('mouseleave', () => paused = false);
+      root.addEventListener('focusin',  () => { if (root.querySelector(':focus-visible')) paused = true; });
+      root.addEventListener('focusout', () => paused = false);
+
+      let x0 = null;
+      screen.addEventListener('pointerdown', e => x0 = e.clientX);
+      screen.addEventListener('pointerup', e => {
+        if (x0 !== null && Math.abs(e.clientX - x0) > 40) show(cur + (e.clientX < x0 ? 1 : -1), false);
+        x0 = null;
+      });
+
+      const io = new IntersectionObserver(([en]) => {
+        visible = en.isIntersecting;
+        if (visible) root.classList.add('is-seen');
+      }, { threshold: 0.35 });
+      io.observe(root);
+
+      show(0);
+      frame = requestAnimationFrame(tick);
+    }
+    </script>
+    <!-- ===== end showcase ===== -->
   </div>
 </section>
 
@@ -581,15 +641,6 @@
   window.addEventListener('scroll',function(){stb.classList.toggle('visible',window.scrollY>500)},{passive:true});
   stb.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
 
-  // Product screenshot tabs
-  document.querySelectorAll('.product-tab').forEach(function(tab){
-    tab.addEventListener('click',function(){
-      document.querySelectorAll('.product-tab').forEach(function(t){t.classList.remove('active')});
-      document.querySelectorAll('.product-slide').forEach(function(s){s.classList.remove('active')});
-      tab.classList.add('active');
-      document.getElementById('slide-'+tab.getAttribute('data-tab')).classList.add('active');
-    });
-  });
 })();
 </script>
 </body>
