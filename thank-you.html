@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>You're In | CCDS Qbank</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo:wght@700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Google tag (GA4 + Google Ads). Use the same IDs as index.html. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX', { linker: { domains: ['cdiqbank.com', 'ccds-clinical-documentation-specialist.base44.app'] } });
+    gtag('config', 'AW-XXXXXXXXXX');
+
+    // Purchase conversion. Fires only when Stripe sends a session_id, and only once per session
+    // (so refreshing this page or visiting it directly doesn't count a fake sale).
+    // Stripe success URL: https://cdiqbank.com/thank-you.html?session_id={CHECKOUT_SESSION_ID}
+    (function(){
+      var tid = new URLSearchParams(location.search).get('session_id');
+      if (!tid) return;
+      var key = 'cq_purchase_' + tid;
+      try { if (localStorage.getItem(key)) return; } catch (e) {}
+      gtag('event', 'purchase', {
+        transaction_id: tid,
+        value: 149,
+        currency: 'USD',
+        items: [{ item_id: 'ccds-lifetime', item_name: 'CCDS Qbank Lifetime Access', price: 149, quantity: 1 }]
+      });
+      gtag('event', 'conversion', {
+        send_to: 'AW-XXXXXXXXXX/PURCHASE_LABEL',
+        value: 149.0,
+        currency: 'USD',
+        transaction_id: tid
+      });
+      try { localStorage.setItem(key, '1'); } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Open Sans',sans-serif;color:rgba(15,45,35,1);background:#f7faf9;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;-webkit-font-smoothing:antialiased}
+    .card{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:20px;padding:56px 44px;max-width:560px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.06)}
+    .check{width:72px;height:72px;border-radius:50%;background:rgba(30,90,70,1);color:#fff;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 24px;box-shadow:0 8px 32px rgba(30,90,70,.25)}
+    h1{font-family:'Exo',sans-serif;font-size:2rem;line-height:1.2;margin-bottom:12px}
+    p{font-size:1.08rem;line-height:1.7;opacity:.8;margin-bottom:12px}
+    .btn{display:inline-flex;margin-top:20px;padding:16px 36px;background:rgba(30,90,70,1);color:#fff;font-weight:700;border-radius:8px;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.15)}
+    .btn:hover{box-shadow:0 6px 24px rgba(0,0,0,.2)}
+    .small{font-size:.9rem;opacity:.6;margin-top:24px}
+    .small a{color:inherit;text-decoration:underline}
+    @media(max-width:600px){.card{padding:40px 24px}h1{font-size:1.6rem}}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="check" aria-hidden="true">&#10003;</div>
+    <h1>You're in. Lifetime access unlocked.</h1>
+    <p>Your payment went through, and all 500+ questions are now open in your account. A receipt is on its way to your email.</p>
+    <p>Tip: start with a short tutor-mode set in your weakest domain, then take a full timed exam once a week.</p>
+    <a class="btn" href="https://ccds-clinical-documentation-specialist.base44.app">Go to Your Question Bank &rarr;</a>
+    <p class="small">Questions? Email <a href="mailto:support@cdiqbank.com">support@cdiqbank.com</a></p>
+  </main>
+</body>
+</html>
